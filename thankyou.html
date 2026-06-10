@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore premium real estate listings, investment opportunities, residential housing, and commercial properties. Find ready-to-move-in homes, lease options, and top communities with expert guidance,Real estate Portfolio management."
+    />
+    <meta
+      name="keywords"
+      content="real estate, housing, property, apartments, investment, commercial property, residential property, ready to move, lease, real estate in India, real estate portal, property listings, real estate community, Real estate Portfolio management"
+    />
+    <meta name="author" content="propbros" />
+    <title>Thank you - Prop Bros</title>
+    <link rel="shortcut icon" href="images/propbros-favicon.png" />
+    <link rel="stylesheet" href="./assets/css/plugins.css" />
+    <link rel="stylesheet" href="./assets/css/button.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="./assets/css/button2.css" />
+    <link rel="stylesheet" href="./assets/css/colors/yellow.css" />
+    <style>
+      .thank-you-section {
+        min-height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: hsl(0, 0%, 100%);
+      }
+      .thankyou-box {
+        max-width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.1); /* more glass-like */
+        border-radius: 20px;
+        padding: 40px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-in-out;
+      }
+
+      .thankyou-box h1,
+      .thankyou-box p {
+        color: #484848e4;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      }
+
+      .thank-you-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: pop 0.6s ease forwards;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.3);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .thank-you-title {
+        color: #000;
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+        animation-delay: 0.6s;
+        animation-fill-mode: forwards;
+      }
+      .thank-you-message {
+        font-size: 1rem;
+        font-weight: 100;
+        max-width: 500px;
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+        animation-delay: 0.8s;
+        animation-fill-mode: forwards;
+        color: #000;
+      }
+      .btn-home {
+        background-color: #1f1f1fda;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.3s ease;
+        border: none;
+        text-decoration: none;
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+        animation-delay: 1s;
+        animation-fill-mode: forwards;
+        cursor: pointer;
+        display: inline-block;
+      }
+      .btn-home:hover {
+        background-color: #5d5d5dd4;
+        color: white;
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 576px) {
+        .thank-you-title {
+          font-size: 2rem;
+        }
+        .thank-you-message {
+          font-size: 1rem;
+        }
+        .thank-you-icon {
+          font-size: 3rem;
+        }
+      }
+      /* Confetti styles */
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background-color: #ffc107;
+        top: 0;
+        left: 50%;
+        opacity: 0.7;
+        pointer-events: none;
+        z-index: 9999;
+        border-radius: 2px;
+        animation: confetti-fall linear forwards;
+      }
+      @keyframes confetti-fall {
+        to {
+          transform: translate3d(var(--x, 0), 100vh, 0) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .thank-you-section {
+          min-height: 80vh;
+          width: 100%;
+        }
+        .thankyou-box {
+          max-width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          color: #fff;
+          flex-direction: column;
+          position: relative;
+          overflow: hidden;
+          background: rgba(255, 255, 255, 0.1); /* more glass-like */
+          border-radius: 20px;
+          padding: 40px;
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+          transition: all 0.3s ease-in-out;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="content-wrapper">
+      <header class="wrapper bg-soft-primary">
+        <nav
+          class="navbar navbar-expand-lg center-nav transparent bg-dark navbar-light bg-white shadow-lg"
+        >
+          <div class="container flex-lg-row flex-nowrap align-items-center">
+            <div class="navbar-brand w-100">
+              <a href="./index.html">
+                <img
+                  class="logo"
+                  src="images/home-hero-logo.png"
+                  srcset="images/home-hero-logo.png"
+                  alt="nav-logo"
+                />
+              </a>
+            </div>
+            <div
+              class="navbar-collapse offcanvas offcanvas-nav offcanvas-start"
+            >
+              <div class="offcanvas-header d-lg-none">
+                <h3 class="text-white fs-30 mb-0">PropBros</h3>
+                <button
+                  type="button"
+                  class="btn-close btn-close-white"
+                  data-bs-dismiss="offcanvas"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="offcanvas-body ms-lg-auto d-flex flex-column h-100">
+                <ul class="navbar-nav">
+                  <li class="nav-item dropdown">
+                    <a class="nav-link" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      data-bs-toggle="dropdown"
+                      >Projects</a
+                    >
+                    <ul class="dropdown-menu">
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="premium-residential.html"
+                          >Premium Residential</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="premium-commercial.html"
+                          >Premium Commercial</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="studio-apartment.html"
+                          >Studio Apartment</a
+                        >
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      data-bs-toggle="dropdown"
+                      >Services</a
+                    >
+                    <ul class="dropdown-menu">
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="#"
+                          >Door Step City Tour</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="#"
+                          >Portfolio Management</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="#"
+                          >List your Properties</a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="#">Sell Properties</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="dropdown-item" href="#">Lease Properties</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link" href="know-us.html">Know us</a>
+                  </li>
+                  <li class="nav-item dropdown dropdown-mega">
+                    <a class="nav-link" href="contact-us.html">Contact us</a>
+                  </li>
+                </ul>
+                <div class="offcanvas-footer d-lg-none">
+                  <div>
+                    <a class="link-inverse" href="mailto:info@propbros.in"
+                      >info@propbros.in</a
+                    >
+                    <a class="link-inverse" href="tel:+919990787099">
+                      +919990787099</a
+                    >
+                    <nav class="nav social social-white mt-4">
+                      <a
+                        href="https://www.instagram.com/propbrosofficial?igsh=dHZjbGc3djM1anVq"
+                        ><i class="uil uil-instagram"></i
+                      ></a>
+                      <a href="https://www.facebook.com/share/1B6C15cYng/"
+                        ><i class="uil uil-facebook-f"></i
+                      ></a>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="navbar-other w-100 d-flex ms-auto">
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+                <li class="nav-item d-none d-md-block">
+                  <a
+                    href="contact-us.html"
+                    class="btn btn-outline-ash btn-sm fw-light rounded-pill"
+                    >Buy Now</a
+                  >
+                </li>
+                <li class="nav-item d-lg-none">
+                  <button class="hamburger offcanvas-nav-btn">
+                    <span></span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+    </div>
+    <section class="thank-you-section" aria-label="Thank you message">
+      <div class="thankyou-box">
+        <div class="thank-you-icon" aria-hidden="true">🎉</div>
+        <h1 class="thank-you-title">Thank You!</h1>
+        <p class="thank-you-message">
+          We appreciate you reaching out. One of our experts will contact you
+          shortly to assist with your <br class="d-none d-md-block"> real estate needs.
+        </p>
+        <a href="index.html" target="_blank">
+          <button class="button2 fs-15">Go to Homepage</button>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script>
+      // Confetti animation
+      function createConfettiPiece() {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        // Random horizontal start position: 0% to 100% viewport width
+        confetti.style.left = Math.random() * 100 + "vw";
+        // Random horizontal movement for animation with CSS variable
+        confetti.style.setProperty("--x", Math.random() * 100 - 50 + "vw");
+        // Random duration for fall animation between 3s and 6s
+        confetti.style.animationDuration = Math.random() * 3 + 3 + "s";
+        // Random background color from palette for variety
+        const colors = ["#ffc107", "#0d6efd", "#6610f2", "#198754", "#dc3545"];
+        confetti.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(confetti);
+        setTimeout(() => {
+          confetti.remove();
+        }, 6000);
+      }
+
+      function launchConfetti() {
+        const duration = 5000; // 5 seconds of confetti
+        const interval = 100; // every 100ms create confetti piece
+        const end = Date.now() + duration;
+        const confettiInterval = setInterval(() => {
+          if (Date.now() > end) {
+            clearInterval(confettiInterval);
+            return;
+          }
+          createConfettiPiece();
+        }, interval);
+      }
+
+      window.addEventListener("load", () => {
+        launchConfetti();
+      });
+
+      // Button smooth fade-out and redirect
+      const btnGoHome = document.getElementById("btnGoHome");
+      btnGoHome.addEventListener("click", (e) => {
+        e.preventDefault();
+        btnGoHome.style.transition = "opacity 0.5s ease";
+        btnGoHome.style.opacity = "0";
+        setTimeout(() => {
+          window.location.href = btnGoHome.href;
+        }, 500);
+      });
+    </script>
+
+    <footer class="bg-dark text-inverse pt-7">
+      <div class="container pb-7">
+        <div class="row gx-lg-0 gy-6">
+          <div class="col-lg-4">
+            <div class="widget footer-logo">
+              <img
+                loading="lazy"
+                class="img-fluid"
+                src="images/footer-logo.png"
+                alt="footer-logo"
+              />
+              <h5 class="text-inverse">
+                Not Realtors. Not Agents. We are Your PropBros.
+              </h5>
+            </div>
+            <!-- /.widget -->
+          </div>
+          <!-- /column -->
+          <div class="col-lg-3 offset-lg-2">
+            <div class="widget">
+              <div class="d-flex flex-row">
+                <div>
+                  <a href="mailto:info@propbros.in"
+                    ><i class="uil uil-envelope"></i> info@propbros.in</a
+                  ><br />
+                  <a href="tel:+9193157 37744"
+                    ><i class="uil uil-calling"></i> +91 93157 37744</a
+                  >
+                </div>
+              </div>
+              <!--/div -->
+            </div>
+            <!-- /.widget -->
+          </div>
+          <!-- /column -->
+          <div class="col-lg-3">
+            <div class="widget">
+              <div class="d-flex flex-row">
+                <div class="align-self-start justify-content-start">
+                  <address class="mb-0">
+                    WeWork Berger Delhi One, Sector 16B,
+                    <br class="d-none d-md-block" />
+                    C-001/A2, Gautam Buddha Nagar, Noida, UP - 201301
+                  </address>
+                  <nav class="nav social">
+                    <a href="https://wa.api-whatsapp.in/teuYXF">
+                      <i class="uil uil-whatsapp"></i>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/propbrosofficial?igsh=dHZjbGc3djM1anVq"
+                      ><i class="uil uil-instagram"></i
+                    ></a>
+                    <a href="https://www.facebook.com/share/1B6C15cYng/"
+                      ><i class="uil uil-facebook-f"></i
+                    ></a>
+                    <a href="https://www.linkedin.com/company/propbrosofficial/"
+                      ><i class="uil uil-linkedin"></i
+                    ></a>
+                  </nav>
+                </div>
+              </div>
+              <!--/div -->
+            </div>
+            <!-- /.widget -->
+          </div>
+          <!-- /column -->
+        </div>
+        <!--/.row -->
+        <hr class="mt-5 mt-md-5 mb-7" />
+        <div class="d-md-flex align-items-center justify-content-center gap-4">
+          <p class="mb-2 mb-lg-0">© 2025 PROPBROS. All rights reserved.</p>
+          <p class="mb-2 mb-lg-0">
+            Designed and Developed by
+            <span
+              ><a style="color: #ed1f24" href="https://adlogues.com/"
+                >Adlogues</a
+              ></span
+            >
+          </p>
+        </div>
+      </div>
+      <!-- /.container -->
+    </footer>
+
+    <div class="progress-wrap">
+      <svg
+        class="progress-circle svg-content"
+        width="100%"
+        height="100%"
+        viewBox="-1 -1 102 102"
+      >
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+    </div>
+
+    <script src="./assets/js/plugins.js"></script>
+    <script src="./assets/js/theme.js"></script>
+    <script src="./assets/js/button.js"></script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+    <!-- filter-section  -->
+    <div class="container-fluid">
+      <div class="container py-5">
+        <h2 class="text-center mb-4">🏠 Real Estate Listings</h2>
+
+        <!-- Filter Bar -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-4">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by name or address..." />
+          </div>
+          <div class="col-md-3">
+            <select id="typeFilter" class="form-select">
+              <option value="">All Types</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Studio">Studio</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="priceFilter" class="form-select">
+              <option value="">All Prices</option>
+              <option value="low">Below $500k</option>
+              <option value="mid">$500k - $1M</option>
+              <option value="high">Above $1M</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Property Listings -->
+        <div class="row" id="propertyList">
+          <!-- JS will inject cards here -->
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+    --------Javascript------- 
+
+    const properties = [
+  {
+    name: "Urban Apartment",
+    type: "Apartment",
+    address: "Downtown LA, California",
+    price: 450000,
+    img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name: "Beach Villa",
+    type: "Villa",
+    address: "Malibu, California",
+    price: 1300000,
+    img: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name: "Cozy Studio",
+    type: "Studio",
+    address: "Brooklyn, New York",
+    price: 300000,
+    img: "https://images.unsplash.com/photo-1554941829-202a0b2403b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c3R1ZGlvfGVufDB8fDB8fHww "
+  },
+  {
+    name: "Luxury Villa",
+    type: "Villa",
+    address: "Beverly Hills, California",
+    price: 1800000,
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name: "Luxury Villa",
+    type: "Villa",
+    address: "Beverly Hills, California",
+    price: 1800000,
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name: "City Apartment",
+    type: "Apartment",
+    address: "Manhattan, New York",
+    price: 850000,
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=60"
+  }
+];
+
+const propertyList = document.getElementById("propertyList");
+const searchInput = document.getElementById("searchInput");
+const typeFilter = document.getElementById("typeFilter");
+const priceFilter = document.getElementById("priceFilter");
+
+function displayProperties(data) {
+  propertyList.innerHTML = "";
+  if (data.length === 0) {
+    propertyList.innerHTML = `<div class="text-center text-muted">No results found</div>`;
+    return;
+  }
+
+  data.forEach(prop => {
+    const col = document.createElement("div");
+    col.className = "col-md-4 mb-4";
+    col.innerHTML = `
+      <div class="card h-100">
+        <img src="${prop.img}" class="card-img-top property-img" alt="${prop.name}">
+        <div class="card-body">
+          <h5 class="card-title">${prop.name}</h5>
+          <p class="card-text">${prop.address}</p>
+          <p class="fw-bold">$${prop.price.toLocaleString()}</p>
+          <span class="badge bg-secondary">${prop.type}</span>
+        </div>
+      </div>
+    `;
+    propertyList.appendChild(col);
+  });
+}
+
+function filterProperties() {
+  const search = searchInput.value.toLowerCase();
+  const type = typeFilter.value;
+  const price = priceFilter.value;
+
+  const filtered = properties.filter(prop => {
+    const matchSearch = prop.name.toLowerCase().includes(search) || prop.address.toLowerCase().includes(search);
+    const matchType = !type || prop.type === type;
+    const matchPrice =
+      price === "" ||
+      (price === "low" && prop.price < 500000) ||
+      (price === "mid" && prop.price >= 500000 && prop.price <= 1000000) ||
+      (price === "high" && prop.price > 1000000);
+
+    return matchSearch && matchType && matchPrice;
+  });
+
+  displayProperties(filtered);
+}
+
+searchInput.addEventListener("input", filterProperties);
+typeFilter.addEventListener("change", filterProperties);
+priceFilter.addEventListener("change", filterProperties);
+
+window.onload = () => displayProperties(properties);
+
+
+
+
+
+
+----------CSS----------
+
+/* filter-card  */
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  transition: 0.3s ease;
+}
+
+.property-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .form-select,
+  .form-control {
+    margin-bottom: 10px;
+  }
+}
